@@ -1,3 +1,4 @@
+// v2.0.1 - trigger all CI builds with nightly release
 #[cfg(windows)]
 fn build_windows() {
     // Link libsodium for Windows
