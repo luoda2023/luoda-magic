@@ -5,7 +5,7 @@ import argparse,logging,traceback
 from pathlib import Path
 from datetime import datetime
 REPO="luoda2023/LUODA-RemoteDesktop"
-BRANCH="v2.0.0"
+BRANCH="v2.0.1"
 WORKDIR=Path.cwd()
 TOKEN=os.environ.get("GH_TOKEN") or ""
 BUILD_TARGETS=["Build LUODA Windows EXE","Build LUODA Windows MSI","Build LUODA Android APK","Build LUODA Linux DEB","Build LUODA macOS DMG","Build LUODA Web"]
