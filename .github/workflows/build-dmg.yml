@@ -52,7 +52,7 @@ jobs:
           git config --global url."https://${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
 
       - name: Generate FFI bridge
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: |
           echo "=== Installing cargo-expand ==="
           cargo install cargo-expand --version 1.0.95 --locked 2>&1 | tail -5

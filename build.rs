@@ -47,3 +47,4 @@ fn main() {
 // ci: retry all builds Thu Jun 11 16:00:18     2026
 // ci: fresh builds with keystore fix 1605
 // retry 1608
+// ci: retry all 1742
