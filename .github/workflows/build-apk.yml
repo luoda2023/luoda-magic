@@ -237,6 +237,17 @@ jobs:
             RUSTFLAGS="-C link-args=$VCPKG_LIB_FLAG" \
             cargo ndk -t $TARGET_ABI -o $OUT build --release --features flutter --features use_dasp --features mediacodec --target $RUST_TARGET
 
+            # 🔑 关键：复制 libc++_shared.so (NDK C++ 标准库) 到 jniLibs
+            # RustDesk 官方构建明确包含这一步，否则 .so 的动态链接依赖无法解析，导致闪退
+            mkdir -p "$OUT/$TARGET_ABI"
+            cp "$NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$RUST_TARGET/libc++_shared.so" \
+               "$OUT/$TARGET_ABI/"
+
+            # 验证 .so 文件完整性
+            echo "=== Verifying .so files ==="
+            ls -la "$OUT/$TARGET_ABI/"
+            file "$OUT/$TARGET_ABI/libluoda.so"
+
             echo "OK: $TARGET_ABI build complete"
           done
         env:
