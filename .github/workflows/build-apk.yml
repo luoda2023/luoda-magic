@@ -281,7 +281,7 @@ jobs:
         timeout-minutes: 30
         run: |
           cd flutter
-          flutter build apk --release --split-per-abi
+          flutter build apk --release --split-per-abi 2>&1
 
       - name: Build APK (universal)
         timeout-minutes: 15
