@@ -23,7 +23,7 @@ if (localPropertiesFile.exists()) {
 }
 
 val flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
-val flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "2.0"
+val flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "2.0.1"
 
 fun findRustlsPlatformVerifierMavenDir(): String? {
     try {
